@@ -1,0 +1,307 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Huzaifa Hussein Shah — Bioinformatician</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a0e;
+    --surface: #0d1b26;
+    --accent: #00ffe7;
+    --accent2: #ff3c6e;
+    --text: #e8f4f8;
+    --muted: #5a7a8a;
+    --border: rgba(0,255,231,0.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; overflow-x: hidden; cursor: none; }
+
+  .cursor { position: fixed; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); mix-blend-mode: screen; }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: all 0.15s ease; opacity: 0.5; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; background: rgba(5,10,14,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.15em; color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--accent); transform: scaleX(0); transition: transform 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  #hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,255,231,0.06) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,60,110,0.05) 0%, transparent 60%); }
+  .grid-lines { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(rgba(0,255,231,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,231,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-eyebrow::before { content: ''; display: block; width: 40px; height: 1px; background: var(--accent); }
+  .hero-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem, 10vw, 9rem); line-height: 0.95; letter-spacing: 0.02em; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-name span { color: var(--accent); }
+  .hero-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.2rem, 3vw, 2rem); color: var(--muted); margin-top: 1rem; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-desc { margin-top: 2rem; max-width: 520px; font-size: 1rem; line-height: 1.8; color: #7a9aaa; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+  .hero-tags { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2.5rem; opacity: 0; animation: fadeUp 0.8s 1s forwards; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; border: 1px solid var(--border); padding: 0.4rem 0.9rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.2s; }
+  .tag:hover { background: var(--accent); color: var(--bg); }
+  .hero-cta { margin-top: 3rem; display: flex; gap: 1.5rem; align-items: center; opacity: 0; animation: fadeUp 0.8s 1.2s forwards; }
+  .btn-primary { background: var(--accent); color: var(--bg); padding: 0.85rem 2rem; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: none; transition: all 0.2s; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-secondary { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
+  .btn-secondary:hover { color: var(--accent); }
+
+  .dna-container { position: absolute; right: 4rem; top: 50%; transform: translateY(-50%); opacity: 0.15; z-index: 0; animation: fadeUp 1s 1.5s forwards; }
+  svg.dna { width: 300px; height: 500px; }
+
+  section { padding: 6rem 4rem; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; margin-bottom: 3rem; }
+
+  #about { background: var(--surface); position: relative; overflow: hidden; }
+  #about::before { content: 'ABOUT'; position: absolute; right: -2rem; top: 50%; transform: translateY(-50%); font-family: 'Bebas Neue', sans-serif; font-size: 18rem; color: rgba(0,255,231,0.02); pointer-events: none; white-space: nowrap; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { font-size: 1.05rem; line-height: 1.9; color: #7a9aaa; margin-bottom: 1.5rem; }
+  .about-text p strong { color: var(--text); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-box { border: 1px solid var(--border); padding: 1.5rem; position: relative; overflow: hidden; transition: border-color 0.2s; }
+  .stat-box:hover { border-color: var(--accent); }
+  .stat-box::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,255,231,0.04), transparent); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card { border: 1px solid var(--border); padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s; cursor: none; }
+  .skill-card::after { content: ''; position: absolute; bottom: 0; left: 0; height: 2px; background: var(--accent); width: 0; transition: width 0.3s; }
+  .skill-card:hover { border-color: rgba(0,255,231,0.3); transform: translateY(-4px); }
+  .skill-card:hover::after { width: 100%; }
+  .skill-icon { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem; }
+  .skill-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .skill-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .skill-bar { margin-top: 1.2rem; height: 2px; background: rgba(255,255,255,0.05); }
+  .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 1s ease; }
+
+  #projects { background: var(--surface); }
+  .project-card { border: 1px solid var(--border); padding: 3rem; position: relative; overflow: hidden; max-width: 900px; transition: border-color 0.3s; }
+  .project-card:hover { border-color: rgba(0,255,231,0.4); }
+  .project-card::before { content: '01'; position: absolute; top: 2rem; right: 2rem; font-family: 'Bebas Neue', sans-serif; font-size: 5rem; color: rgba(0,255,231,0.04); line-height: 1; }
+  .project-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--accent2); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+  .project-name { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; margin-bottom: 1.5rem; }
+  .project-desc { font-size: 1rem; line-height: 1.8; color: #7a9aaa; max-width: 600px; margin-bottom: 2rem; }
+  .project-stack { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .stack-badge { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; background: rgba(0,255,231,0.07); border: 1px solid rgba(0,255,231,0.15); color: var(--accent); padding: 0.3rem 0.75rem; letter-spacing: 0.08em; }
+  .project-link { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: gap 0.2s; }
+  .project-link:hover { gap: 0.9rem; }
+
+  #contact { text-align: center; position: relative; overflow: hidden; }
+  #contact::before { content: 'CONTACT'; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: 'Bebas Neue', sans-serif; font-size: 15rem; color: rgba(0,255,231,0.02); pointer-events: none; white-space: nowrap; }
+  .contact-email { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.4rem, 2.6vw, 2.6rem); color: var(--accent); text-decoration: none; display: block; margin: 1rem 0 3rem; transition: color 0.2s; position: relative; z-index: 1; }
+  .contact-email:hover { color: var(--accent2); }
+  .social-links { display: flex; gap: 2rem; justify-content: center; list-style: none; position: relative; z-index: 1; }
+  .social-links a { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .social-links a:hover { color: var(--accent); }
+
+  footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+  .footer-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.5); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .dna-container { display: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">MH&#178;S</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Undergraduate Bioinformatician &middot; GCUF &middot; 2nd Year</div>
+    <h1 class="hero-name">Muhammad<br><span>Huzaifa</span><br>Shah</h1>
+    <div class="hero-title">Decoding Life. One Sequence at a Time.</div>
+    <p class="hero-desc">Where biology meets computation &mdash; I build AI-powered tools to solve problems at the frontier of genomics, drug discovery, and molecular science. Tech enthusiast. Always one step ahead.</p>
+    <div class="hero-tags">
+      <span class="tag">Bioinformatics</span>
+      <span class="tag">AI/ML</span>
+      <span class="tag">Drug Discovery</span>
+      <span class="tag">Gaming</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-secondary">Get in Touch &rarr;</a>
+    </div>
+  </div>
+  <div class="dna-container">
+    <svg class="dna" viewBox="0 0 120 500" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dnaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#00ffe7;stop-opacity:1"/>
+          <stop offset="100%" style="stop-color:#ff3c6e;stop-opacity:1"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#dnaGrad)" stroke-width="1.5" fill="none">
+        <path d="M60,10 C90,30 30,60 60,80 C90,100 30,130 60,150 C90,170 30,200 60,220 C90,240 30,270 60,290 C90,310 30,340 60,360 C90,380 30,410 60,430 C90,450 30,480 60,500" stroke="#00ffe7" opacity="0.6">
+          <animate attributeName="d" dur="4s" repeatCount="indefinite" values="M60,10 C90,30 30,60 60,80 C90,100 30,130 60,150 C90,170 30,200 60,220 C90,240 30,270 60,290 C90,310 30,340 60,360 C90,380 30,410 60,430 C90,450 30,480 60,500;M60,10 C30,30 90,60 60,80 C30,100 90,130 60,150 C30,170 90,200 60,220 C30,240 90,270 60,290 C30,310 90,340 60,360 C30,380 90,410 60,430 C30,450 90,480 60,500;M60,10 C90,30 30,60 60,80 C90,100 30,130 60,150 C90,170 30,200 60,220 C90,240 30,270 60,290 C90,310 30,340 60,360 C90,380 30,410 60,430 C90,450 30,480 60,500"/>
+        </path>
+        <path d="M60,10 C30,30 90,60 60,80 C30,100 90,130 60,150 C30,170 90,200 60,220 C30,240 90,270 60,290 C30,310 90,340 60,360 C30,380 90,410 60,430 C30,450 90,480 60,500" stroke="#ff3c6e" opacity="0.6">
+          <animate attributeName="d" dur="4s" repeatCount="indefinite" values="M60,10 C30,30 90,60 60,80 C30,100 90,130 60,150 C30,170 90,200 60,220 C30,240 90,270 60,290 C30,310 90,340 60,360 C30,380 90,410 60,430 C30,450 90,480 60,500;M60,10 C90,30 30,60 60,80 C90,100 30,130 60,150 C90,170 30,200 60,220 C90,240 30,270 60,290 C90,310 30,340 60,360 C90,380 30,410 60,430 C90,450 30,480 60,500;M60,10 C30,30 90,60 60,80 C30,100 90,130 60,150 C30,170 90,200 60,220 C30,240 90,270 60,290 C30,310 90,340 60,360 C30,380 90,410 60,430 C30,450 90,480 60,500"/>
+        </path>
+        <line x1="70" y1="45"  x2="50" y2="45"  stroke="url(#dnaGrad)" opacity="0.4"/>
+        <line x1="50" y1="115" x2="70" y2="115" stroke="url(#dnaGrad)" opacity="0.4"/>
+        <line x1="70" y1="185" x2="50" y2="185" stroke="url(#dnaGrad)" opacity="0.4"/>
+        <line x1="50" y1="255" x2="70" y2="255" stroke="url(#dnaGrad)" opacity="0.4"/>
+        <line x1="70" y1="325" x2="50" y2="325" stroke="url(#dnaGrad)" opacity="0.4"/>
+        <line x1="50" y1="395" x2="70" y2="395" stroke="url(#dnaGrad)" opacity="0.4"/>
+        <line x1="70" y1="465" x2="50" y2="465" stroke="url(#dnaGrad)" opacity="0.4"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">The Mind Behind<br>The Code</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Muhammad Huzaifa Hussein Shah</strong> &mdash; a 2nd-year Bioinformatics undergraduate at <strong>Government College University Faisalabad (GCUF)</strong>, bridging the gap between biological data and computational intelligence.</p>
+      <p>I'm a <strong>tech and gaming enthusiast</strong> with a relentless drive to stay ahead of the curve. Whether it's building AI tools to understand molecular interactions or exploring the latest in computer science, I'm always pushing boundaries.</p>
+      <p>My passion lies at the <strong>intersection of AI and life sciences</strong> &mdash; building systems that can predict, discover, and accelerate breakthroughs in drug development and genomics.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-box"><div class="stat-num">2nd</div><div class="stat-label">Year Undergraduate</div></div>
+      <div class="stat-box"><div class="stat-num">GCUF</div><div class="stat-label">University</div></div>
+      <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">AI Project Deployed</div></div>
+      <div class="stat-box"><div class="stat-num">&#8734;</div><div class="stat-label">Curiosity Level</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Skills &amp; Tools</div>
+  <h2 class="section-title">My Arsenal</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">&gt;_ PY</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-desc">Data analysis, ML pipelines, bioinformatics scripting, and AI model development.</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">R</div>
+      <div class="skill-name">R</div>
+      <div class="skill-desc">Statistical analysis, Bioconductor packages, and genomic data visualization.</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">&lt;/&gt;</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-desc">Building clean, structured web interfaces to present and deploy bioinformatics tools.</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">SQL</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-desc">Querying biological databases, managing genomic datasets and relational data.</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:60%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">C++</div>
+      <div class="skill-name">C++</div>
+      <div class="skill-desc">Performance-critical algorithms, sequence alignment, and computational biology tools.</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:55%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">AI</div>
+      <div class="skill-name">Machine Learning</div>
+      <div class="skill-desc">Applying deep learning and ML models to molecular biology and drug interaction prediction.</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Work That<br>Matters</h2>
+  <div class="project-card reveal">
+    <div class="project-tag">Featured Project &middot; AI / Drug Discovery</div>
+    <div class="project-name">AI-Powered Drug&ndash;Protein<br>Interaction Predictor</div>
+    <p class="project-desc">A machine learning system designed to predict interactions between drug compounds and target proteins &mdash; accelerating early-stage drug discovery by modeling complex molecular binding patterns. This tool bridges computational chemistry with AI to identify potential therapeutic candidates faster and more accurately than traditional methods.</p>
+    <div class="project-stack">
+      <span class="stack-badge">Python</span>
+      <span class="stack-badge">Machine Learning</span>
+      <span class="stack-badge">Molecular Biology</span>
+      <span class="stack-badge">Drug Discovery</span>
+      <span class="stack-badge">Bioinformatics</span>
+    </div>
+    <a href="https://github.com/huzaifashah78/DRUG-PROTIEN-INTERACTION-PREDICTOR" target="_blank" class="project-link">View on GitHub &rarr;</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label reveal">Contact</div>
+  <h2 class="section-title reveal">Let's Build<br>Something.</h2>
+  <p class="reveal" style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.85rem;margin-bottom:1rem;position:relative;z-index:1;">Open to collaborations, research opportunities, and conversations about bioinformatics &amp; AI.</p>
+  <a href="mailto:huzaifa-2024-04011@gcuf.edu.pk" class="contact-email reveal">huzaifa-2024-04011@gcuf.edu.pk</a>
+  <ul class="social-links reveal">
+    <li><a href="https://github.com/huzaifashah78" target="_blank">GitHub</a></li>
+    <li><a href="#" target="_blank">LinkedIn</a></li>
+    <li><a href="#" target="_blank">Twitter/X</a></li>
+  </ul>
+</section>
+
+<footer>
+  <span class="footer-copy">&copy; 2025 Muhammad Huzaifa Hussein Shah. Bioinformatician.</span>
+  <div class="footer-dot"></div>
+  <span class="footer-copy" style="color:var(--accent);font-size:0.65rem;">GCUF &middot; Bioinformatics</span>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
